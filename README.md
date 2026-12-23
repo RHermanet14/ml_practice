@@ -1,0 +1,1 @@
+Folder where I will practice working with NumPy, linear algebra in Python, and eventually PyTorch
