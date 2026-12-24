@@ -1,6 +1,6 @@
 import numpy as np
 
-def lesson1():
+def intro():
     print(np.__version__)
 
     # 1-D array or uni-dimensional
@@ -28,7 +28,7 @@ def lesson1():
     # Set the numnber of dimensions an array has
     arr = np.array([1, 2, 3, 4], ndim = 5)
 
-def lesson2():
+def fill():
     # Create array of 5 zeros
     arr = np.zeros(5)
     print(arr)
@@ -37,4 +37,164 @@ def lesson2():
     arr = np.zeros((2, 3))
     print(arr)
 
-lesson2()
+    # change the data type (default is a float)
+    arr = np.zeros(5, dtype=int)
+    print(arr)
+
+    # fill with ones
+    arr = np.ones((2, 3))
+    print(arr)
+
+    # set every value to any value
+    arr = np.full((2,3), 5)
+    print(arr)
+
+    # Create a new array with the same shape and data type
+    arr = np.array([[1, 2, 3], [4, 5, 6]])
+    newarr = np.zeros_like(arr)
+    print(newarr)
+
+def ranges():
+    # 0-4, end value not included
+    arr = np.arange(5)
+    print(arr)
+
+    # 10-14
+    arr = np.arange(10, 15)
+    print(arr)
+
+    # 3rd argument is increments / steps
+    arr = np.arange(0, 20, 5)
+    print(arr)
+
+    # counts down
+    arr = np.arange(5, 0, -1)
+    print(arr)
+
+    # increments of 0.25
+    arr = np.arange(0, 1, 0.25)
+    print(arr)
+
+    # create 5 evenly spaced values from 0 to 10
+    arr = np.linspace(0, 10, 5)
+    print(arr)
+
+    # leave out 10
+    arr = np.linspace(0, 10, 5, endpoint=False)
+    print(arr)
+
+    # 2-D array
+    arr = np.arange(6).reshape(2, 3)
+    print(arr)
+
+def indexing():
+    # print first element in array
+    arr = np.array([1, 2, 3, 4])
+    print(arr[0])
+
+    # print second element in array
+    print(arr[1])
+
+    # print the sum of two elements
+    print(arr[2] + arr[3])
+
+    # access element from 2-D array
+    arr = np.array([[1,2,3,4,5], [6,7,8,9,10]])
+    print('2nd element on 1st row: ', arr[0, 1])
+    print('5th element on 2nd row: ', arr[1, 4])
+
+    # access element from 3-D array
+    arr = np.array([[[1,2,3], [4,5,6]], [7,8,9], [10,11,12]])
+    print(arr[0,1,2])
+
+    # print last element from the 2nd dim
+    arr = np.array([[1,2,3,4,5], [6,7,8,9,10]])
+    print('Last element from 2nd dim: ', arr[1,-1])
+
+def slicing():
+    # print a slice of an array; includes the starting index, not the end index
+    arr = np.array([1, 2, 3, 4, 5, 6, 7])
+    print(arr[1:5])
+
+    # from index 4 to the end
+    print(arr[4:])
+
+    # from the start to index 4, not included
+    print(arr[:4])
+
+    # from 3 from the end to 1 from the end of the array
+    print(arr[-3:-1])
+
+    # every other element from index 1 to 5
+    print(arr[1:5:2])
+
+    # every other element from the entire array
+    print(arr[::2])
+
+    # slicing a 2-D array
+    arr = np.array([[1,2,3,4,5], [6,7,8,9,10]])
+    print(arr[1, 1:4])
+
+    # return the element at index 2 for both rows
+    print(arr[0:2, 2])
+
+    # return columns 1-4 for both rows; returns a 2-D array
+    print(arr[0:2, 1:4])
+
+def types():
+    # default python data types: string, integer, float, boolean, complex (1.0 + 2.0j)
+    # numpy data types: i (integer), b (boolean), u (unsigned int), f (float), c (complex float)
+    #   m (timedelta), M (datetime), O (object), S (string), U (unicode string), V (fixed chunk of memory for other)
+    
+    # gets data type
+    arr = np.array([1, 2, 3, 4])
+    print(arr.dtype)
+
+    # with strings
+    arr = np.array(['apple', 'banana', 'cherry'])
+    print(arr.dtype)
+
+    # insert element into index
+    arr[0] = 'pineapple'
+    print(arr)
+
+    # mixed data types; integers become floats
+    arr = np.array([1, 2.5, 3])
+    print(arr)
+    print(arr.dtype)
+
+    # numbers become strings
+    arr = np.array([1, 'apple', 2.5])
+    print(arr)
+
+    # make data type string
+    arr = np.array([1, 2, 3, 4], dtype="S")
+    print(arr)
+    print(arr.dtype)
+
+    # define size
+    arr = np.array([1, 2, 3, 4], dtype='i4')
+    print(arr)
+    print(arr.dtype)
+
+    # error will be raised if value can't be converted (e.g. string can't become int)
+    # arr = np.array(['a', '2', '3'], dtype='i')
+
+    # convert data type
+    arr = np.array([1.1, 2.1, 3.1])
+    newarr = arr.astype('i')
+    print(newarr)
+    print(newarr.dtype)
+
+    # can use default python types or numpy data types
+    newarr = arr.astype(int)
+    print(newarr)
+    print(newarr.dtype)
+
+    # Convert integers to booleans
+    arr = np.array([1, 0, 3])
+    newarr = arr.astype(bool)
+    print(newarr)
+    print(newarr.dtype)
+
+types()
