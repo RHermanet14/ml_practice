@@ -255,4 +255,35 @@ def reshape():
 
     # can also use ravel, rot90, flip, fliplr, flipud
 
+def transpose():
+    # swapping rows and columns
+    arr = np.array([[1, 2, 3], [4, 5, 6]])
+    # arrays have the T property, which is the transposed version of the array
+    print (arr.T)
+
+    # the transpose function does the same thing kinda
+    print(np.transpose(arr))
+
+    # reverses the shape
+    print(arr.shape)
+    print(arr.T.shape)
+
+    # transposing a 1-D array does nothing
+    arr = np.array([1, 2, 3])
+    print(arr.T)
+
+    # need to reshape if wanting to turn a single row into a column
+    print(arr.reshape(-1, 1))
+
+    # transposing returns a view
+    arr = np.array([[1, 2], [3, 4]])
+    t = arr.T
+    t[0, 1] = 99
+    print(arr)
+
+    # swapaxes function is for more than 2 dimensions and swaps two of them
+    arr = np.zeros((2, 3, 4))
+    newarr = np.swapaxes(arr, 0, 2)
+    print(newarr.shape)
+
 reshape()
